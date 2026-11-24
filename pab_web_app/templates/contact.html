@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | PAB Instrument</title>
+    <!-- Separate CSS for Contact Page -->
+    <link rel="stylesheet" href="{% static 'css/contact.style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header id="contactHeader">
+        <div id="ctLogoContainer">
+            <a href="{% url 'Home Page working' %}">
+                <img src="{% static 'images/PAB_Logo.jpg' %}" alt="PAB Instrument Logo" id="ctCompanyLogo">
+            </a>
+        </div>
+        <nav id="ctMainNavbar">
+            <ul id="ctNavList">
+                <li id="ctNavHome"><a href="{% url 'Home Page working' %}">Home</a></li>
+                <li id="ctNavProducts"><a href="{% url 'product main page' %}">Products</a></li>
+                <li id="ctNavAbout"><a href="{% url 'about page working' %}">About Us</a></li>
+                <li id="ctNavContact"><a href="{% url 'Contact us page working' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Title Banner -->
+    <section id="contactBanner">
+        <h1 id="ctBannerTitle">Contact Our Sales & Support Team</h1>
+        <p id="ctBannerSubtitle">We are here to help you select the exact gas and flame monitoring equipment for your facility.</p>
+        <div id="ctBannerLine"></div>
+    </section>
+
+    <!-- Main Contact Container -->
+    <section id="contactSection">
+        <div id="contactGrid">
+
+            <!-- Left: Interactive Quick Inquiry Tool (No Backend Required) -->
+            <div id="quickInquiryBox">
+                <h2 id="inquiryTitle">Quick Product Inquiry</h2>
+                <p id="inquirySub">Select your requirement below to generate an instant inquiry link:</p>
+
+                <div id="formGroup1" class="form-group">
+                    <label id="lbl1">Select Product Interest:</label>
+                    <select id="productSelect">
+                        <option value="VOC Detector PAB-100">VOC Detector PAB-100</option>
+                        <option value="IR3 Flame Detector">IR3 Optical Flame Detector</option>
+                        <option value="Toxic Gas Monitor">Toxic Gas Monitor</option>
+                        <option value="Portable Multi-Gas Detector">Portable Multi-Gas Detector</option>
+                    </select>
+                </div>
+
+                <div id="formGroup2" class="form-group">
+                    <label id="lbl2">Required Quantity:</label>
+                    <input type="number" id="qtyInput" value="1" min="1" max="100">
+                </div>
+
+                <div id="actionBtnWrapper">
+                    <button id="sendWhatsappBtn">Send Order via WhatsApp &rarr;</button>
+                    <button id="sendMailBtn">Send Order via Email &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Right: Direct Contact Cards with 1-Click Copy -->
+            <div id="contactInfoCards"> 
+                
+                <!-- Address Card -->
+                <div id="infoCard1" class="info-card">
+                    <div id="iconBox1" class="info-icon">&#128205;</div>
+                    <div id="textGroup1" class="info-text">
+                        <h4>Factory Location</h4>
+                        <p id="addressText">Globe Estate, Vikas Naka 203, Dombivli (East), Maharashtra, India</p>
+                    </div>
+                    <button id="copyAddressBtn" class="copy-btn">Copy</button>
+                </div>
+
+                <!-- Phone Card -->
+                <a href="tel:+919876543210" id="infoCard2" class="info-card">
+                    <div id="iconBox2" class="info-icon">&#128222;</div>
+                    <div id="textGroup2" class="info-text">
+                        <h4>Sales & Phone Support</h4>
+                        <p id="phoneText">+91 98765 43210</p>
+                    </div>
+                </a>
+
+                <!-- Email Card -->
+                <a href="mailto:prathameshghure26@gmail.com" id="infoCard3" class="info-card">
+                    <div id="iconBox3" class="info-icon">&#9993;</div>
+                    <div id="textGroup3" class="info-text">
+                        <h4>Direct Email</h4>
+                        <p id="emailText">sales@pabindia.com</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div id="fullMapWrapper">
+            <iframe 
+                id="ctMapFrame"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.4132859237525!2d73.1149556!3d19.220811899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be795bf0defc347%3A0x5e540dd5e7bf70e1!2sGLOBE%20ESTATE!5e0!3m2!1sen!2sin!4v1786528235974!5m2!1sen!2sin"
+                allowfullscreen="" 
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="ctMainFooter">
+        <div id="ctCopyrightBar">
+            <p id="ctCopyrightText">&copy; 2026 PAB Instrument. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Separate JS for Contact Page -->
+    <script src="{% static 'js/contact.main.js' %}"></script>
+</body>
+</html>

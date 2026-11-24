@@ -1,0 +1,881 @@
+/* {% static 'css/style.css' %} */
+/* ==========================================
+   RESET & CORE BASE STYLES (CLEAN WHITE THEME)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   HEADER & NAVIGATION
+   ========================================== */
+#mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 2%;
+    background-color: #0e1b38;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* RECTANGULAR LOGO CONTAINER WITH ROUNDED EDGES & RUNNING BORDER */
+#logoContainer {
+    padding: 3px;
+    border-radius: 12px; /* Smooth rounded rectangle */
+    background: linear-gradient(90deg, #0284c7, #06b6d4, #2563eb, #0284c7);
+    background-size: 300% 300%;
+    animation: runningBorder 4s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes runningBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#companyLogo {
+    width: 225px;            /* Rectangular width */
+    height: 60px;            /* Rectangular height */
+    border-radius: 9px;      /* Rounded inner corners */
+    background-color: #ffffff;
+    object-fit: contain;
+    padding: 4px;
+    display: block;
+}
+
+#mainNavbar {
+    display: flex;
+}
+
+#navList {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+#navHome a, #navProducts a, #navAbout a, #navContact a {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+#navHome a:hover, #navProducts a:hover, #navAbout a:hover, #navContact a:hover {
+    color: #0284c7;
+}
+
+/* ==========================================
+   1. AUTO SLIDING HERO BANNER
+   ========================================== */
+#sliderSection {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+}
+
+#sliderWrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #f1f5f9 0%, #cbd5e1 100%);
+}
+
+.slide-active {
+    opacity: 1;
+    z-index: 2;
+}
+
+#slideImg1, #slideImg2, #slideImg3 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+/* Slider Buttons */
+#prevBtn, #nextBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 1.3rem;
+    padding: 10px 16px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+#prevBtn:hover, #nextBtn:hover {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+#prevBtn { left: 25px; }
+#nextBtn { right: 25px; }
+
+/* Slider Dots */
+#sliderDots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(15, 23, 42, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.active-dot {
+    background-color: #0284c7;
+    width: 26px;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   2. STATS DASHBOARD SECTION
+   ========================================== */
+#dashboardSection {
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+    padding: 25px 6%;
+    background-color: #f8fafc;
+}
+
+#counterCard, #gaugeCard, #graphCard {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid black;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+}
+
+#counterCard:hover, #gaugeCard:hover, #graphCard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(94, 70, 233, 0.08);
+}
+
+#counterHeader, #gaugeHeader, #graphHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#counterTitle, #gaugeTitle, #graphTitle {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* Pulsing Status Dot */
+#liveDot1, #liveDot2, #liveDot3 {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+#counterDisplay {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #0284c7;
+    margin: 10px 0;
+    text-align: center;
+}
+
+#counterSubtitle, #gaugeStatusText, #graphSubtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-align: center;
+}
+
+/* Gauge Styling */
+#gaugeWrapper {
+    width: 160px;
+    height: 80px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+}
+
+#gaugeArc {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 12px solid #e2e8f0;
+    border-top-color: #10b981;
+    border-right-color: #f59e0b;
+    border-left-color: #ef4444;
+    box-sizing: border-box;
+}
+
+#gaugeNeedle {
+    width: 4px;
+    height: 65px;
+    background-color: #0f172a;
+    position: absolute;
+    bottom: 0;
+    left: 78px;
+    transform-origin: bottom center;
+    transform: rotate(-60deg);
+    transition: transform 0.1s linear;
+}
+
+#gaugeCenterCap {
+    width: 16px;
+    height: 16px;
+    background-color: #0284c7;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -4px;
+    left: 72px;
+}
+
+/* Bar Graph Styling */
+#graphContainer {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 110px;
+    margin: 15px 0;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+}
+
+.graph-bar-item {
+    width: 32px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    position: relative;
+    transition: height 0.4s ease;
+}
+
+#graphBar1 {
+    background-color: #ef4444;
+    height: 40px;
+}
+
+#graphBar2 {
+    background-color: #f59e0b;
+    height: 60px;
+}
+
+#graphBar3 {
+    background-color: #10b981;
+    height: 75px;
+}
+
+#barLabel1, #barLabel2, #barLabel3 {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ==========================================
+   3. TRENDING PRODUCTS
+   ========================================== */
+#trendingSection {
+    padding: 70px 6%;
+    background-color: #ffffff;
+}
+
+#sectionHeader1, #sectionHeader2, #sectionHeader3 {
+    text-align: center;
+    margin-bottom: 25px;
+    background-color: black;
+    color: white;
+}
+
+#trendingHeading, #whyUsHeading, #contactHeading {
+    font-size: 2rem;
+    color: white;
+    font-weight: 700;
+}
+
+#headingLine1, #headingLine2, #headingLine3 {
+    width: 325px;
+    height: 3px;
+    background: #0284c7;
+    margin: 10px auto 0 auto;
+    border-radius: 5px;
+}
+
+#productsGrid {
+    display: flex;
+    gap: 25px;
+}
+
+#productCard1, #productCard2, #productCard3 {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    justify-content: space-between; /* Keeps button & content nicely spaced */
+    min-height: 360px;
+}
+
+/* Slide-Up Overlay Panel Base Styling */
+#productOverlay1, #productOverlay2, #productOverlay3 {
+    position: absolute;
+    bottom: -100%; /* Hidden off-screen below the image */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0284c7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+    text-align: center;
+}
+
+/* Hover Effect: Slide Up Overlay & Zoom Image Slightly */
+#productCard1:hover #productOverlay1,
+#productCard2:hover #productOverlay2,
+#productCard3:hover #productOverlay3 {
+    bottom: 0; /* Slides up smoothly into view */
+}
+
+#productCard1:hover, #productCard2:hover, #productCard3:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    border-color: #0284c7;
+}
+
+#imgContainer1, #imgContainer2, #imgContainer3 {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    height: 300px;
+    background-color: #f8fafc; /* Light backdrop for clean product framing */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#productImg1, #productImg2, #productImg3 {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+#productCard1:hover #productImg1,
+#productCard2:hover #productImg2,
+#productCard3:hover #productImg3 {
+    transform: scale(1.05);
+}
+
+#tag1, #tag2, #tag3 {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #0284c7;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#productTitle1, #productTitle2, #productTitle3 {
+    font-size: 1.2rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+#productDesc1, #productDesc2, #productDesc3 {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+#viewAllWrapper {
+    text-align: center;
+    margin-top: 45px;
+}
+
+#viewAllBtn {
+    display: inline-block;
+    padding: 12px 36px;
+    background-color: #0284c7;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+#viewAllBtn:hover {
+    background-color: #0369a1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+#overlayBtn1, #overlayBtn2, #overlayBtn3 {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: #0f172a;  /* Dark slate background for strong contrast */
+    color: #ffffff;             /* White button text */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+#overlayBtn1:hover, #overlayBtn2:hover, #overlayBtn3:hover {
+    background-color: #ffffff;  /* Turns white on hover */
+    color: #0284c7;             /* Text turns blue on hover */
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   4. WHY CHOOSE US
+   ========================================== */
+#whyUsSection {
+    padding: 70px 6%;
+    background-color: #f8fafc;
+}
+
+#reasonsGrid {
+    display: flex;
+    gap: 20px;
+}
+
+#reasonCard1, #reasonCard2, #reasonCard3, #reasonCard4 {
+    flex: 1;
+    background: #ffffff;
+    padding: 28px 18px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#reasonCard1:hover, #reasonCard2:hover, #reasonCard3:hover, #reasonCard4:hover {
+    border-color: #0284c7;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+#iconBox1, #iconBox2, #iconBox3, #iconBox4 {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 16px auto;
+    background: #f1f5f9;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+#reasonImg1, #reasonImg2, #reasonImg3, #reasonImg4 {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+#reasonCard1:hover #reasonImg1,
+#reasonCard2:hover #reasonImg2,
+#reasonCard3:hover #reasonImg3,
+#reasonCard4:hover #reasonImg4 {
+    transform: rotate(360deg);
+}
+
+#reasonTitle1, #reasonTitle2, #reasonTitle3, #reasonTitle4 {
+    font-size: 1.05rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+#reasonDesc1, #reasonDesc2, #reasonDesc3, #reasonDesc4 {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   5. CONTACT US SECTION
+   ========================================== */
+#contactSection {
+    padding: 70px 6%;
+    background-color: #ffffff;
+}
+
+#contactContainer {
+    display: flex;
+    gap: 30px;
+}
+
+#mapWrapper {
+    flex: 1.2;
+    height: 400px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+#googleMapFrame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+#contactInfoWrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#addressCard, #whatsappCard, #callCard, #emailCard {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0f172a;
+    transition: all 0.3s ease;
+}
+
+#whatsappCard:hover, #callCard:hover, #emailCard:hover {
+    transform: translateX(6px);
+    border-color: #0284c7;
+    background: #f0f9ff;
+}
+
+#addressIconBox, #whatsappIconBox, #callIconBox, #emailIconBox {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+#addressTitle, #whatsappTitle, #callTitle, #emailTitle {
+    font-size: 1rem;
+    color: #0284c7;
+    margin-bottom: 2px;
+}
+
+#addressDetail, #whatsappDetail, #callDetail, #emailDetail {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+#mainFooter {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding-top: 50px;
+}
+
+#footerContainer {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6% 35px 6%;
+    gap: 40px;
+}
+
+#footerAbout, #footerLinks, #footerContact {
+    flex: 1;
+}
+
+#footerLogoText, #footerLinksTitle, #footerContactTitle {
+    font-size: 1.15rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+#footerTagline, #footerAddress, #footerEmail {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+#footerLinks a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.88rem;
+    line-height: 2;
+    transition: color 0.3s ease;
+}
+
+#footerLinks a:hover {
+    color: #38bdf8;
+}
+
+#copyrightBar {
+    background-color: #020617;
+    text-align: center;
+    padding: 18px 0;
+    border-top: 1px solid #1e293b;
+}
+
+#copyrightText {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+
+#myheader {
+    background-color: black;
+    color: white;
+    text-align: center;
+    font-weight: 200;
+    padding: 0.5% 0.5%;
+}
+
+/* logic from ai to make home page responsiev */
+/* ==========================================
+   HOME PAGE RESPONSIVE MEDIA QUERIES
+   ========================================== */
+
+/* Hamburger Button Styling (Hidden on Desktop) */
+#mobileMenuBtn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* TABLET VIEW (Max Width: 1024px) */
+/* @media (max-width: 1155px) {
+    #dashboardSection {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #productsGrid {
+        flex-direction: column;
+    }
+
+    #productCard1, #productCard2, #productCard3 {
+        min-height: auto;
+    }
+
+    #reasonsGrid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    #contactContainer {
+        flex-direction: column;
+    }
+
+    #slideImg1, #slideImg2, #slideImg3 {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.15));
+    }
+
+    #mapWrapper {
+        height: 320px;
+    }
+} */
+/* MOBILE VIEW (Max Width: 768px) */
+@media (max-width: 768px) {
+    #mainHeader {
+        padding: 12px 5%;
+        position: relative;
+    }
+
+    #companyLogo{
+        width: 150px;            /* Rectangular width */
+        height: 45px;            /* Rectangular height */
+        border-radius: 9px;      /* Rounded inner corners */
+        background-color: #ffffff;
+        object-fit: contain;
+        padding: 4px;
+        display: block;
+    }
+
+    #mobileMenuBtn {
+        display: block; /* Show hamburger button on mobile */
+    }
+
+    #mainNavbar {
+        display: none; /* Initially hidden on mobile */
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #0e1b38;
+        padding: 20px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+    }
+
+    #mainNavbar.nav-open {
+        display: block; /* Shown when hamburger toggled */
+    }
+
+    #navList {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    #sliderSection {
+        height: 320px;
+    }
+
+    #slideImg1, #slideImg2, #slideImg3 {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.15));
+    }
+
+    #headingLine1, #headingLine2, #headingLine3 {
+        width: 80%;
+    }
+
+    #reasonsGrid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        height: 25%;
+    }
+
+    #productOverlay1, #productOverlay2, #productOverlay3 {
+        font-size: 12px;
+    }
+    
+    #footerContainer {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+    }
+
+    /* code testing */ 
+    #dashboardSection {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #productsGrid {
+        flex-direction: column;
+    }
+
+    #productCard1, #productCard2, #productCard3 {
+        min-height: auto;
+    }
+
+    #contactContainer {
+        flex-direction: column;
+    }
+
+    #mapWrapper {
+        height: 320px;
+    }
+
+    #myheader {
+        background-color: black;
+        color: white;
+        text-align: center;
+        font-weight: 100;
+        font-size: 10px;
+        padding: 0.5% 0.5%;
+    }
+
+}

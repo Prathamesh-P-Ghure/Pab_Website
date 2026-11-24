@@ -1,0 +1,288 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | PAB Instrument</title>
+    <!-- SEPARATE CSS FILE FOR PRODUCTS PAGE -->
+    <link rel="stylesheet" href="{% static 'css/products.style.css' %}">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header id="productsHeader">
+        <div id="pLogoContainer">
+            <a href="{% url 'Home Page working' %}">
+                <img src="{% static 'images/PAB_Logo.jpg' %}" alt="PAB Instrument Logo" id="pCompanyLogo">
+            </a>
+        </div>
+        <nav id="pMainNavbar">
+            <ul id="pNavList">
+                <li id="pNavHome"><a href="{% url 'Home Page working' %}">Home</a></li>
+                <li id="pNavProducts"><a href="{% url 'product main page' %}" id="pActivePage">Products</a></li>
+                <li id="pNavAbout"><a href="{% url 'about page working' %}">About Us</a></li>
+                <li id="pNavContact"><a href="{% url 'Contact us page working' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Page Banner / Header Title -->
+    <section id="catalogBanner">
+        <h1 id="bannerTitle">Our Complete Product Catalog</h1>
+        <p id="bannerSubtitle">Explore our full line of industrial gas detectors, flame sensors, and environmental monitoring equipment.</p>
+        <div id="bannerLine">
+        </div>
+    </section>
+
+    <!-- 12-Product Catalog Grid (3 x 4 Layout) -->
+    <section id="catalogSection">
+        <div id="catalogGrid">
+
+            <!-- Row 1 -->
+            <div id="pCard1" class="catalog-card">
+                <div id="pImgBox1" class="catalog-img-box">
+                    <img src="{% static 'images/laser_methan_gas_detector.png' %}" alt="VOC Detector PAB-100" id="pImg1">
+                    <div id="pTag1" class="p-tag">Best Seller</div>
+                    <div id="pOverlay1" class="p-overlay">
+                        <p id="pOverlayDesc1" class="p-overlay-text">
+                            <strong>Full Details:</strong>This lightweight and handheld device offers ultra-fast response times of under 0.1 seconds, allowing for efficient, real-time scanning in any environment.
+
+                            Perfect for remote pipeline inspections, the LMD ensures safety by identifying leaks with a 0.5% tolerance in severe temperatures from -17°C to 50°C.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle1" class="p-card-title">Laser Methane Detector</h3>
+                <p id="pDesc1" class="p-card-desc">Experience high-speed, contactless detection with the Laser Methane Detector, utilizing advanced Tunable Diode Laser Absorption Spectroscopy (TDLAS) for unmatched accuracy.</p>
+            </div>
+
+            <div id="pCard2" class="catalog-card">
+                <div id="pImgBox2" class="catalog-img-box">
+                    <img src="{% static 'images/marine_gas_detector.png' %}" alt="IR3 Flame Detector" id="pImg2">
+                    <div id="pTag2" class="p-tag">Heavy Duty</div>
+                    <div id="pOverlay2" class="p-overlay">
+                        <p id="pOverlayDesc2" class="p-overlay-text">
+                            <strong>Full Details:</strong> A marine gas detector is a specialized safety device designed to monitor air quality 
+                            and detect dangerous gas build-ups—such as flammable propane, butane, methane, or toxic carbon monoxide—on boats and ships.
+                            Because fuel vapors and gases are heavier than air, they settle in lower, unventilated spaces like bilges and engine compartments 
+                            where a single spark can cause an explosion. These systems continuously sample the air and sound an immediate visual and audible alarm 
+                            to alert the crew before gas concentrations reach hazardous levels.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle2" class="p-card-title">Marine Gas Detector</h3>
+                <p id="pDesc2" class="p-card-desc">A marine gas detector is a specialized safety device designed to monitor air quality and detect dangerous gas build-ups</p>
+            </div>
+
+            <div id="pCard3" class="catalog-card">
+                <div id="pImgBox3" class="catalog-img-box">
+                    <img src="{% static 'images/gas_leak_detector.png' %}" alt="Toxic Gas Monitor" id="pImg3">
+                    <div id="pTag3" class="p-tag">New Launch</div>
+                    <div id="pOverlay3" class="p-overlay">
+                        <p id="pOverlayDesc3" class="p-overlay-text">
+                            <strong>Full Details:</strong>A gas leak detector is an essential safety device that continuously monitors ambient air to 
+                            sense the presence of combustible, flammable, or toxic gases. It triggers immediate visual and audible warnings to alert 
+                            occupants before hazardous gas accumulations can lead to fire, explosion, or poisoning. 
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle3" class="p-card-title">Gas Leak Detector</h3>
+                <p id="pDesc3" class="p-card-desc">
+                    A gas leak detector continuously scans the air for dangerous combustible and toxic gases—like methane,
+                    propane, and carbon monoxide—sounding an instant alarm so you can evacuate before a invisible leak
+                    leads to a fire, explosion, or severe poisoning.
+                </p>
+            </div>
+
+            <!-- Row 2 -->
+            <div id="pCard4" class="catalog-card">
+                <div id="pImgBox4" class="catalog-img-box">
+                    <img src="{% static 'images/portable_gas_detector.png' %}" alt="Portable Gas Detector PAB-200" id="pImg4">
+                    <div id="pOverlay4" class="p-overlay">
+                        <p id="pOverlayDesc4" class="p-overlay-text">
+                            <strong>Full Details:</strong> It delivers immediate, life-saving audible, visual, and vibrating alarms the moment gas concentrations reach dangerous levels, 
+                            ensuring workers and first responders can safely navigate confined spaces and hazardous zones.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle4" class="p-card-title">Portable Gas Detector </h3>
+                <p id="pDesc4" class="p-card-desc">
+                    compact, wearable safety device that provides real-time monitoring of oxygen levels, flammable vapors, and toxic gases in high-risk work environments.
+                </p>
+            </div>
+
+            <div id="pCard5" class="catalog-card">
+                <div id="pImgBox5" class="catalog-img-box">
+                    <img src="{% static 'images/fixed_gas_detector.png' %}" alt="BH-50 Gas Control Panel image" id="pImg5">
+                    <div id="pOverlay5" class="p-overlay">
+                        <p id="pOverlayDesc5" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-50 Gas Control Panel acts as the ultimate brain for your facility's safety network, seamlessly monitoring
+                            real-time gas concentrations across multiple channels through advanced 4-20mA 
+                            and RS485 inputs. Engineered for maximum reliability and high accuracy, 
+                            it instantly analyzes incoming data from connected detectors and triggers high-decibel 
+                            sound and light alarms the moment hazardous gas thresholds are crossed. Featuring programmable relay 
+                            outputs, it automatically activates exhaust fans, shuts down critical valves, and safeguards 
+                            your workforce and industrial infrastructure 24/7.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle5" class="p-card-title">Fixed Gas Transmitter</h3>
+                <p id="pDesc5" class="p-card-desc">Command Uncompromising Safety: Centralized Intelligence for Total Gas Protection</p>
+            </div>
+
+            <div id="pCard6" class="catalog-card">
+                <div id="pImgBox6" class="catalog-img-box">
+                    <img src="{% static 'images/BH-H10 Domestic Gas Alarm.png' %}" alt="BH-H10 Domestic Gas Alarm (CH4+CO)" id="pImg6">
+                    <div id="pOverlay6" class="p-overlay">
+                        <p id="pOverlayDesc6" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-H10 Domestic Gas Alarm is a 
+                            high-precision dual-sensor device designed specifically 
+                            to safeguard homes from the twin dangers of combustible natural 
+                            gas (methane) and silent, toxic carbon monoxide. Using advanced 
+                            semiconductor and electrochemical sensing technology, it continuously 
+                            monitors your indoor air quality and delivers immediate 85dB voice-and-light 
+                            alerts the moment dangerous gas levels are detected. With its sleek plug-and-play design, 
+                            clear digital display, and optional valve shut-off relay, it offers complete, 
+                            hassle-free peace of mind for kitchens, boiler rooms, and living spaces.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle6" class="p-card-title">BH-H10 Domestic Gas Alarm (CH4+CO)</h3>
+                <p id="pDesc6" class="p-card-desc">
+                    Ultimate Dual-Protection for Your Family: 2-in-1 Smart Defense Against Lethal Carbon Monoxide and Explosive Methane
+                </p>
+            </div>
+
+            <!-- Row 3 -->
+            <div id="pCard7" class="catalog-card">
+                <div id="pImgBox7" class="catalog-img-box">
+                    <img src="{% static 'images/BH-H9 Domestic Gas Alarm.png' %}" alt="BH-H9 Domestic Gas Alarm (CH4)" id="pImg7">
+                    <div id="pOverlay7" class="p-overlay">
+                        <p id="pOverlayDesc7" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-H9 Domestic Gas Alarm is a high-sensitivity safety
+                            monitor specifically engineered to detect dangerous build-ups of methane ($CH_4$) and natural gas in kitchens and residential spaces. 
+                            Powered by a high-precision semiconductor sensor, it continuously tracks gas levels and 
+                            fires off an instant 85dB audible alarm alongside bright LED visual warnings the moment a leak is detected.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle7" class="p-card-title">Combustible Gas Detector</h3>
+                <p id="pDesc7" class="p-card-desc">Shield Your Home from Hidden Explosive Threats: Intelligent Real-Time Defense Against Methane and Natural Gas Leaks</p>
+            </div>
+
+            <div id="pCard8" class="catalog-card">
+                <div id="pImgBox8" class="catalog-img-box">
+                    <img src="{% static 'images/BH-X01 Carbon Monoxide Detector.png' %}" alt="BH-X01 Carbon Monoxide Detector" id="pImg8">
+                    <div id="pOverlay8" class="p-overlay">
+                        <p id="pOverlayDesc8" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-X01 Carbon Monoxide Detector is a compact, 
+                            ultra-reliable safety monitor designed to safeguard your indoor spaces against tasteless, 
+                            odorless, and lethal carbon monoxide gas ($CO$). Utilizing a long-life electrochemical sensor, 
+                            it continuously measures carbon monoxide levels in real time and immediately triggers a loud audible 
+                            siren and flashing LED alerts when gas concentrations become hazardous.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle8" class="p-card-title">BH-X01 Carbon Monoxide Detector</h3>
+                <p id="pDesc8" class="p-card-desc">Uncompromising Protection Against the Silent Killer: Advanced High-Precision Defense Against Invisible Carbon Monoxide Hazards</p>
+            </div>
+
+            <div id="pCard9" class="catalog-card">
+                <div id="pImgBox9" class="catalog-img-box">
+                    <img src="{% static 'images/BH-H3 Gas Domestic Alarm.png' %}" alt="BH-H3 Gas Domestic Alarm" id="pImg9">
+                    <div id="pOverlay9" class="p-overlay">
+                        <p id="pOverlayDesc9" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-H3 Domestic Gas Alarm is a compact, high-sensitivity 
+                            monitor engineered to continuously track indoor air for explosive fuel gases like natural gas 
+                            ($CH_4$) and LPG. Equipped with an advanced catalytic sensor and an intuitive status LED indicator, 
+                            it instantly triggers a loud siren and bright visual warning at the first sign of a gas leak. 
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle9" class="p-card-title">BH-H3 Gas Domestic Alarm</h3>
+                <p id="pDesc9" class="p-card-desc">Sleek, Reliable Home Defense: Unmatched Smart Security Against Silent Kitchen Gas Leaks.</p>
+            </div>
+
+            <!-- Row 4 -->
+            <div id="pCard10" class="catalog-card">
+                <div id="pImgBox10" class="catalog-img-box">
+                    <img src="{% static 'images/BH-H5 Domestic Gas Alarm.png' %}" alt="BH-H5 Domestic Gas Alarm" id="pImg10">
+                    <div id="pOverlay10" class="p-overlay">
+                        <p id="pOverlayDesc10" class="p-overlay-text">
+                            <strong>Full Details:</strong> The BH-H5 Domestic Gas Alarm is an advanced safety
+                             monitor built to continuously scan residential environments for dangerous 
+                             accumulations of natural gas ($CH_4$) and LPG. Powered by a high-performance, stable sensor, 
+                             it instantly emits a piercing high-decibel alarm and bright flashing lights the moment gas concentrations 
+                             reach dangerous thresholds.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle10" class="p-card-title">BH-H5 Domestic Gas Alarm</h3>
+                <p id="pDesc10" class="p-card-desc">Next-Generation Home Security: Powerful, Real-Time Shielding Against Invisible Explosive Gas Leaks</p>
+            </div>
+
+            <div id="pCard11" class="catalog-card">
+                <div id="pImgBox11" class="catalog-img-box">
+                    <img src="{% static 'images/BH-GSP Gas Sampling Pump.png' %}" alt="BH-GSP Gas Sampling Pump image" id="pImg11">
+                    <div id="pOverlay11" class="p-overlay">
+                        <p id="pOverlayDesc11" class="p-overlay-text">
+                            <strong>Full Details:</strong>The BH-GSP Gas Sampling Pump is a heavy-duty, compact sampling device designed to 
+                            draw gas samples into diffusion-type detectors from hard-to-reach or confined spaces. 
+                            Built with a high-flow micro-vacuum pump, low-noise operation, and an anti-clogging filter system, 
+                            it delivers continuous, stable gas flow across long distances and sampling probes.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle11" class="p-card-title">BH-GSP Gas Sampling Pump</h3>
+                <p id="pDesc11" class="p-card-desc">Engineered for High-Risk Environments: Ultra-Reliable Precision Pumping for Swift, Remote Gas Detection</p>
+            </div>
+
+            <div id="pCard12" class="catalog-card">
+                <div id="pImgBox12" class="catalog-img-box">
+                    <img src="{% static 'images/Air Quality Monitor.png' %}" alt="Air Quality Monitor" id="pImg12">
+                    <div id="pOverlay12" class="p-overlay">
+                        <p id="pOverlayDesc12" class="p-overlay-text">
+                            <strong>Full Details:</strong> An Air Quality Monitor is an intelligent environmental monitor designed to 
+                            continuously detect airborne pollutants like $PM_{2.5}$, $PM_{10}$, 
+                            formaldehydes ($HCHO$), total volatile organic compounds ($TVOCs$), and $CO_2$. 
+                            Equipped with high-precision optical laser and electrochemical sensors, 
+                            it translates invisible air hazards into easy-to-read, color-coded digital metrics and instant audible warnings.
+                        </p>
+                    </div>
+                </div>
+                <h3 id="pTitle12" class="p-card-title">Air Quality Monitor</h3>
+                <p id="pDesc12" class="p-card-desc">Breathe Smarter, Live Healthier: Cutting-Edge Real-Time Tracking for the Air You and Your Loved Ones Breathe</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="pMainFooter">
+        <div id="pFooterContainer">
+            <div id="pFooterAbout">
+                <h3 id="pFooterLogoText">PAB Instrument</h3>
+                <p id="pFooterTagline">Leading manufacturer of industrial gas and safety detection instruments.</p>
+            </div>
+            <div id="pFooterLinks">
+                <h4 id="pFooterLinksTitle">Quick Links</h4>
+                <p id="pFLink1"><a href="{% url 'Home Page working' %}">Home</a></p>
+                <p id="pFLink2"><a href="{% url 'product main page' %}">Products</a></p>
+                <p id="pFLink3"><a href="{% url 'about page working' %}">About Us</a></p>
+                <p id="pFLink4"><a id="contactSection">Contact Us</a></p>
+            </div>
+            <div id="pFooterContact">
+                <h4 id="pFooterContactTitle">Contact Information</h4>
+                <p id="pFooterAddress">Globe Estate, Vikas Naka 203, Dombivli (E)</p>
+                <p id="pFooterEmail">Email: prathameshghure26@gmail.com</p>
+            </div>
+        </div>
+        <div id="pCopyrightBar">
+            <p id="pCopyrightText">&copy; 2026 PAB Instrument. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SEPARATE JS FILE FOR PRODUCTS PAGE -->
+    <script src="{% static 'js/products.main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* HEADER & NAVBAR */
+#aboutHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    background: #0e1b38;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+#aLogoContainer {
+    padding: 3px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #0284c7, #06b6d4, #2563eb, #0284c7);
+    background-size: 300% 300%;
+    animation: runningBorder 4s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes runningBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#aCompanyLogo {
+    width: 225px;
+    height: 60px;
+    border-radius: 9px;
+    background-color: #ffffff;
+    object-fit: contain;
+    padding: 4px;
+    display: block;
+}
+
+#aMainNavbar {
+    display: flex;
+}
+
+#aNavList {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+#aNavHome a, #aNavProducts a, #aNavAbout a, #aNavContact a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+#aNavHome a:hover, #aNavProducts a:hover, #aNavAbout a:hover, #aActivePage {
+    color: #0284c7 !important;
+}
+
+/* COMPANY PHOTO SLIDER (5-SECOND INTERVAL) */
+#companySliderSection {
+    position: relative;
+    width: 100%;
+    height: 575px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+}
+
+#companySliderWrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.c-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.c-slide-active {
+    opacity: 1;
+    z-index: 2;
+}
+
+#cImg1, #cImg2, #cImg3 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: brightness(0.7);
+}
+
+.c-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 6%;
+    color: #ffffff;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+}
+
+.c-caption h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.c-caption p {
+    font-size: 1.1rem;
+}
+
+/* Slider Controls */
+#cPrevBtn, #cNextBtn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 1.3rem;
+    padding: 10px 16px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+#cPrevBtn:hover, #cNextBtn:hover {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+#cPrevBtn { left: 25px; }
+#cNextBtn { right: 25px; }
+
+#cSliderDots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.c-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.c-dot-active {
+    background-color: #0284c7;
+    width: 26px;
+    border-radius: 8px;
+}
+
+/* MISSION & VISION CARDS */
+#visionSection {
+    padding: 70px 6%;
+}
+
+#visionContainer {
+    display: flex;
+    gap: 30px;
+}
+
+#missionCard, #visionCard {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease;
+}
+
+#missionCard:hover, #visionCard:hover {
+    transform: translateY(-6px);
+    border-color: #0284c7;
+}
+
+#missionIconBox, #visionIconBox {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    margin: 0 auto 20px auto;
+}
+
+#missionTitle, #visionTitle {
+    font-size: 1.6rem;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+#missionDesc, #visionDesc {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* COMPANY TIMELINE */
+#journeySection {
+    padding: 60px 6% 80px 6%;
+    background-color: #ffffff;
+}
+
+#journeyHeader {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+#journeyHeading {
+    font-size: 2rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+#journeyLine {
+    width: 70px;
+    height: 3px;
+    background: #0284c7;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+#timelineContainer {
+    display: flex;
+    gap: 20px;
+}
+
+.timeline-item {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px 20px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+    border-color: #0284c7;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.08);
+}
+
+.timeline-year {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0284c7;
+    margin-bottom: 10px;
+}
+
+.timeline-content h3 {
+    font-size: 1.1rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.timeline-content p {
+    font-size: 0.88rem;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+#aMainFooter {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 25px 0;
+    text-align: center;
+}
+
+#aCopyrightText {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+
+
+/* the below code is for making web page responsieve  */
+/* ==========================================
+   ABOUT PAGE RESPONSIVE MEDIA QUERIES
+   ========================================== */
+
+#aMobileMenuBtn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* TABLET & SMALL LAPTOP VIEW (Max Width: 900px) */
+@media (max-width: 900px) {
+    #companySliderSection {
+        height: 350px;
+    }
+
+    #visionContainer {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #timelineContainer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* MOBILE VIEW (Max Width: 768px) */
+@media (max-width: 768px) {
+    #aboutHeader {
+        padding: 12px 5%;
+        position: relative;
+    }
+
+    #aMobileMenuBtn {
+        display: block;
+    }
+
+    #aMainNavbar {
+        display: none;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #0e1b38;
+        padding: 20px 0;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+    }
+
+    #aMainNavbar.a-nav-open {
+        display: block;
+    }
+
+    #aNavList {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    #aCompanyLogo {
+        width: 150px;
+        height: 45px;
+        border-radius: 9px;
+        background-color: #ffffff;
+        object-fit: contain;
+        padding: 4px;
+        display: block;
+    }
+
+    #cImg1, #cImg2, #cImg3 {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        filter: brightness(0.7);
+    }
+
+    .c-caption h3 {
+        font-size: 1.3rem;
+    }
+
+    .c-caption p {
+        font-size: 0.9rem;
+    }
+}

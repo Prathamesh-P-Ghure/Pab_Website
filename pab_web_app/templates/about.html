@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | PAB Instrument</title>
+    <!-- Separate CSS for About Page -->
+    <link rel="stylesheet" href="{% static 'css/about.style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header id="aboutHeader">
+        <div id="aLogoContainer">
+            <a href="{% url 'Home Page working' %}">
+                <img src="{% static 'images/PAB_Logo.jpg' %}" alt="PAB Instrument Logo" id="aCompanyLogo">
+            </a>
+        </div>
+        <nav id="aMainNavbar">
+            <ul id="aNavList">
+                <li id="aNavHome"><a href="{% url 'Home Page working' %}">Home</a></li>
+                <li id="aNavProducts"><a href="{% url 'product main page' %}">Products</a></li>
+                <li id="aNavAbout"><a href="{% url 'about page working' %}" id="aActivePage">About Us</a></li>
+                <li id="aNavContact"><a href="{% url 'Contact us page working' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Factory / Company Photo Slider (5-second auto slide) -->
+    <section id="companySliderSection">
+        <div id="companySliderWrapper">
+            <div id="cSlide1" class="c-slide c-slide-active">
+                <img src="{% static 'images/about_auto_slide_1.png' %}" alt="PAB Manufacturing Facility" id="cImg1">
+                <div id="cCaption1" class="c-caption">
+                    <h3 id="cTitle1">Precision Manufacturing Facility</h3>
+                    <p id="cDesc1">State-of-the-art gas detector assembly & soldering line.</p>
+                </div>
+            </div>
+            <div id="cSlide2" class="c-slide">
+                <img src="{% static 'images/about_auto_slide_2.png' %}" alt="Calibration Lab" id="cImg2">
+                <div id="cCaption2" class="c-caption">
+                    <h3 id="cTitle2">Optical Calibration Testing Lab</h3>
+                    <p id="cDesc2">Rigorous multi-point gas response and environmental testing.</p>
+                </div>
+            </div>
+            <div id="cSlide3" class="c-slide">
+                <img src="{% static 'images/about_auto_slide_3.png' %}" alt="Final Inspection & Packing" id="cImg3">
+                <div id="cCaption3" class="c-caption">
+                    <h3 id="cTitle3">Quality Inspection & Global Shipping</h3>
+                    <p id="cDesc3">Certified explosion-proof instruments delivered worldwide.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button id="cPrevBtn" aria-label="Previous Image">&#10094;</button>
+        <button id="cNextBtn" aria-label="Next Image">&#10095;</button>
+
+        <div id="cSliderDots">
+            <span id="cDot1" class="c-dot c-dot-active"></span>
+            <span id="cDot2" class="c-dot"></span>
+            <span id="cDot3" class="c-dot"></span>
+        </div>
+    </section>
+
+    <!-- 2. Engaging Interactive Mission & Vision Cards -->
+    <section id="visionSection">
+        <div id="visionContainer">
+            <div id="missionCard">
+                <div id="missionIconBox">
+                    <span id="missionIcon">&#127919;</span>
+                </div>
+                <h2 id="missionTitle">Our Mission</h2>
+                <p id="missionDesc">To safeguard industrial workers and hazardous plant facilities by engineering highly sensitive, zero-drift gas and flame detectors with zero false alarm tolerance.</p>
+            </div>
+
+            <div id="visionCard">
+                <div id="visionIconBox">
+                    <span id="visionIcon">&#128065;</span>
+                </div>
+                <h2 id="visionTitle">Our Vision</h2>
+                <p id="visionDesc">To become a trusted global pioneer in smart telemetry and IoT-connected industrial gas safety systems across chemical, oil, and gas processing sectors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Engaging Company Journey Timeline -->
+    <section id="journeySection">
+        <div id="journeyHeader">
+            <h2 id="journeyHeading">Our Growth Journey</h2>
+            <div id="journeyLine"></div>
+        </div>
+
+        <div id="timelineContainer">
+            <div id="timelineItem1" class="timeline-item">
+                <div id="timelineYear1" class="timeline-year">2018</div>
+                <div id="timelineContent1" class="timeline-content">
+                    <h3 id="tTitle1">Company Inception</h3>
+                    <p id="tDesc1">PAB Instrument was established with a focused vision: manufacturing high-accuracy single-gas detectors for local chemical units.</p>
+                </div>
+            </div>
+
+            <div id="timelineItem2" class="timeline-item">
+                <div id="timelineYear2" class="timeline-year">2021</div>
+                <div id="timelineContent2" class="timeline-content">
+                    <h3 id="tTitle2">ATEX & IP66 Certification</h3>
+                    <p id="tDesc2">Achieved international explosion-proof certifications and expanded production to VOC and IR3 optical flame monitors.</p>
+                </div>
+            </div>
+
+            <div id="timelineItem3" class="timeline-item">
+                <div id="timelineYear3" class="timeline-year">2024</div>
+                <div id="timelineContent3" class="timeline-content">
+                    <h3 id="tTitle3">IoT & 4G Cloud Telemetry</h3>
+                    <p id="tDesc3">Integrated smart wireless network nodes enabling live cloud dashboards for industrial plants.</p>
+                </div>
+            </div>
+
+            <div id="timelineItem4" class="timeline-item">
+                <div id="timelineYear4" class="timeline-year">2026</div>
+                <div id="timelineContent4" class="timeline-content">
+                    <h3 id="tTitle4">1500+ Deployments Worldwide</h3>
+                    <p id="tDesc4">Over 1,500 active detectors installed globally across refineries, offshore platforms, and manufacturing units.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="aMainFooter">
+        <div id="aCopyrightBar">
+            <p id="aCopyrightText">&copy; 2026 PAB Instrument. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Separate JS for About Page -->
+    <script src="{% static 'js/about.main.js' %}"></script>
+</body>
+</html>

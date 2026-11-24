@@ -1,0 +1,337 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAB Instrument | Precision Gas & Flame Detectors</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Header & Navigation Section -->
+    <header id="mainHeader">
+        <div id="logoContainer">
+            <img src="{% static 'images/PAB_Logo.jpg' %}" alt="PAB Instrument Logo" id="companyLogo">
+        </div>
+        <nav id="mainNavbar">
+            <ul id="navList">
+                <li id="navHome"><a href="{% url 'Home Page working' %}">Home</a></li>
+                <li id="navProducts"><a href="{% url 'product main page' %}">Products</a></li>
+                <li id="navAbout"><a href="{% url 'about page working' %}">About Us</a></li>
+                <li id="navContact"><a href="{% url 'Contact us page working' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Auto Sliding Hero Banner -->
+    <section id="sliderSection">
+        <div id="sliderWrapper">
+            <div id="slide1" class="hero-slide slide-active">
+                <img src="{% static 'images/home_pg_auto_slide_1.png' %}" alt="Portable Gas Monitoring" id="slideImg1">
+            </div>
+            
+            <div id="slide2" class="hero-slide">
+                <img src="{% static 'images/home_pg_auto_slide_2.png' %}" alt="Fixed Monitoring Systems" id="slideImg2">
+            </div>
+
+            <div id="slide3" class="hero-slide">
+                <img src="{% static 'images/home_pg_auto_slide_3.png' %}" alt="Sensor Network Nodes" id="slideImg3">
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button id="prevBtn" aria-label="Previous Slide">&#10094;</button>
+        <button id="nextBtn" aria-label="Next Slide">&#10095;</button>
+
+        <!-- Slider Indicators -->
+        <div id="sliderDots">
+            <span id="dot1" class="dot active-dot"></span>
+            <span id="dot2" class="dot"></span>
+            <span id="dot3" class="dot"></span>
+        </div>
+    </section>
+
+    <!-- 2. Main Dashboard Stats Banner -->
+    <section id="dashboardSection">
+        
+        <!-- Stat Card 1: Dynamic Counter -->
+        <div id="counterCard">
+            <div id="counterHeader">
+                <h3 id="counterTitle">Detectors Delivered</h3>
+                <span id="liveDot1"></span>
+            </div>
+            <div id="counterDisplay">
+                <span id="counterValue">0</span>
+                <span id="counterPlus">+</span>
+            </div>
+            <p id="counterSubtitle">Installed across global industrial facilities</p>
+        </div>
+
+        <!-- Stat Card 2: Live Needle Gauge Animation -->
+        <div id="gaugeCard">
+            <div id="gaugeHeader">
+                <h3 id="gaugeTitle">Live System Gauge</h3>
+                <span id="liveDot2"></span>
+            </div>
+            <div id="gaugeWrapper">
+                <div id="gaugeArc"></div>
+                <div id="gaugeNeedle"></div>
+                <div id="gaugeCenterCap"></div>
+            </div>
+            <p id="gaugeStatusText">System Status: Active & Monitoring</p>
+        </div>
+
+        <!-- Stat Card 3: Dynamic Bar Graph Animation -->
+        <div id="graphCard">
+            <div id="graphHeader">
+                <h3 id="graphTitle">Alert Analysis Log</h3>
+                <span id="liveDot3"></span>
+            </div>
+            <div id="graphContainer">
+                <div id="graphBar1" class="graph-bar-item">
+                    <span id="barLabel1">Critical</span>
+                </div>
+                <div id="graphBar2" class="graph-bar-item">
+                    <span id="barLabel2">Warning</span>
+                </div>
+                <div id="graphBar3" class="graph-bar-item">
+                    <span id="barLabel3">Normal</span>
+                </div>
+            </div>
+            <p id="graphSubtitle">Real-time alert telemetry distribution</p>
+        </div>
+
+    </section>
+
+    <!-- 3. Trending Products Section -->
+    <header id = "myheader" >
+        <h1>Our Popular Products</h1>
+        <div id="headingLine1"></div>
+    </header>
+    <section id="trendingSection">
+        <div id="productsGrid">
+            
+            <!-- Product Card 1 -->
+            <div id="productCard1">
+                <div id="imgContainer1">
+                    <img src="{% static 'images/portable_gas_detector_pab.png' %}" alt="VOC Gas Detector" id="productImg1">
+                    <div id="tag1">Best Seller</div>
+
+                    <!-- Animated Slide-Up Overlay -->
+                    <div id="productOverlay1">
+                        <p>
+                            <strong>Model name :- PAB-B1000. PAB-B1000 is a compact and reliable portable gas detector designed 
+                                to detect Hydrogen Sulfide ($\text{H}_2\text{S}$) using advanced electrochemical sensor technology.
+                                It provides real-time monitoring with audible, visible and vibration alarms to ensure maximum 
+                                safety in hazardous environments.
+                            </strong>
+                        </p>
+                    </div>
+                </div>
+                <h3 id="productTitle1">Portable Gas Detector(Single)</h3>
+                <p id="productDesc1">Experience reliable, real-time safety monitoring with the Portable 
+                    Single Gas Detector (PAB-B1000), utilizing advanced electrochemical sensor technology 
+                    for high-accuracy hazardous gas detection.
+                </p>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div id="productCard2">
+                <div id="imgContainer2">
+                    <img src="{% static 'images/gas_alarm_instrument_pab.png' %}" alt="Flame Detector" id="productImg2">
+                    <div id="tag2">Heavy Duty</div>
+
+                    <!-- Animated Slide-Up Overlay -->
+                    <div id="productOverlay2">
+                        <strong>MODEL: GD-H2TC-D
+                        The GD-H2TC-D industrial and commercial point-type combustible gas detector is a new type of 
+                        gas detection instrument produced by our company. This machine adopts high-performance catalytic 
+                        combustion gas-sensitive components and microcontroller technology, combined with excellent SMD technology. 
+                        It has the advantages of good repeatability and temperature and humidity characteristics, long service life, 
+                        and convenient operation.
+                        </strong>
+                    </div>
+                </div>
+                <h3 id="productTitle2">Gas Detection Alarm Instrument</h3>
+                <p id="productDesc2">Ensure industrial safety with the GD-H2TC-D Point-Type Combustible Gas Detector, 
+                    featuring high-performance catalytic combustion sensing, 4–20mA output, and robust IP66 explosion-proof 
+                    protection for harsh environments.</p>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div id="productCard3">
+                <div id="imgContainer3">
+                    <img src="{% static 'images/gas_leak_detector.png' %}" alt="Toxic Gas Detector" id="productImg3">
+                    <div id="tag3">New Launch</div>
+
+                    <!-- Animated Slide-Up Overlay -->
+                    <div id="productOverlay3">
+                        <strong> gas leak detector continuously scans the air for dangerous combustible and toxic gases—like methane,
+                    propane, and carbon monoxide—sounding an instant alarm so you can evacuate before a invisible leak
+                    leads to a fire, explosion, or severe poisoning.</strong>
+                    </div>
+                </div>
+                <h3 id="productTitle3">Gas Leak Detector</h3>
+                <p id="productDesc3">Continuous ambient monitoring for hazardous gas leaks with instant alerts.</p>
+            </div>
+
+        </div>
+
+        <div id="viewAllWrapper">
+            <a id="viewAllBtn" a href="{% url 'product main page' %}">Explore All Products</a>
+        </div>
+    </section>
+
+    <!-- 4. Why Choose Us Section -->
+    <header id = "myheader" >
+        <h1>Why Choose PAB Instrument?</h1>
+        <div id="headingLine2"></div>
+    </header>
+    <section id="whyUsSection">
+        <!-- <div id="sectionHeader2">
+            <h2 id="whyUsHeading">Why Choose PAB Instrument?</h2>
+            <div id="headingLine2"></div>
+        </div> -->
+        <div id="reasonsGrid">
+
+            <div id="reasonCard1">
+                <div id="iconBox1">
+                    <img src="{% static 'images/accuracy_logo.jfif' %}" alt="Accuracy Icon" id="reasonImg1">
+                </div>
+                <h3 id="reasonTitle1">Unmatched Accuracy</h3>
+                <p id="reasonDesc1">Our sensors utilize advanced optical detection to minimize false alarms.</p>
+            </div>
+
+            <div id="reasonCard2">
+                <div id="iconBox2">
+                    <img src="{% static 'images/durability_logo.png' %}" alt="Durability Icon" id="reasonImg2">
+                </div>
+                <h3 id="reasonTitle2">Industrial Durability</h3>
+                <p id="reasonDesc2">Explosion-proof housing designed for high temperatures and harsh environments.</p>
+            </div>
+
+            <div id="reasonCard3">
+                <div id="iconBox3">
+                    <img src="{% static 'images/support_icon.png' %}" alt="Support Icon" id="reasonImg3">
+                </div>
+                <h3 id="reasonTitle3">24/7 Monitoring</h3>
+                <p id="reasonDesc3">Seamless integration with automated alert systems and instant telemetry.</p>
+            </div>
+
+            <div id="reasonCard4">
+                <div id="iconBox4">
+                    <img src="{% static 'images/safety_icon.png' %}" alt="Compliance Icon" id="reasonImg4">
+                </div>
+                <h3 id="reasonTitle4">Certified Safety</h3>
+                <p id="reasonDesc4">Fully compliant with international explosion protection and industry standards.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. Contact Us Section -->
+    <header id = "myheader" >
+        <h1>Get In Touch With Us</h1>
+        <div id="headingLine2"></div>
+    </header>
+    <section id="contactSection">
+        <!-- <div id="sectionHeader3">
+            <h2 id="contactHeading">Get In Touch With Us</h2>
+            <div id="headingLine3"></div>
+        </div> -->
+        
+
+        <div id="contactContainer">
+            <!-- Left: Clean Embedded Google Map -->
+            <div id="mapWrapper">
+                <iframe 
+                    id="googleMapFrame"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.4132859237525!2d73.1149556!3d19.220811899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be795bf0defc347%3A0x5e540dd5e7bf70e1!2sGLOBE%20ESTATE!5e0!3m2!1sen!2sin!4v1786528235974!5m2!1sen!2sin"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- Right: Interactive Contact Action Cards -->
+            <div id="contactInfoWrapper">
+                
+                <!-- Address Card -->
+                <div id="addressCard">
+                    <div id="addressIconBox">
+                        <span id="addressIcon">&#128205;</span>
+                    </div>
+                    <div id="addressTextGroup">
+                        <h4 id="addressTitle">Our Factory Location</h4>
+                        <p id="addressDetail">Globe Estate, Vikas Naka 203, Dombivli (East), Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/918433511049" target="_blank" id="whatsappCard">
+                    <div id="whatsappIconBox">
+                        <span id="whatsappIcon">&#128172;</span>
+                    </div>
+                    <div id="whatsappTextGroup">
+                        <h4 id="whatsappTitle">Chat on WhatsApp</h4>
+                        <p id="whatsappDetail">+91 84335 11049 (Instant Support)</p>
+                    </div>
+                </a>
+
+                <!-- Phone Call Card -->
+                <a href="tel:+919053671955" id="callCard">
+                    <div id="callIconBox">
+                        <span id="callIcon">&#128222;</span>
+                    </div>
+                    <div id="callTextGroup">
+                        <h4 id="callTitle">Call Sales Department</h4>
+                        <p id="callDetail">+91 90536 71955</p>
+                    </div>
+                </a>
+
+                <!-- Email Card -->
+                <a href="mailto:sales@pabindia.com" id="emailCard">
+                    <div id="emailIconBox">
+                        <span id="emailIcon">&#9993;</span>
+                    </div>
+                    <div id="emailTextGroup">
+                        <h4 id="emailTitle">Send an Email</h4>
+                        <p id="emailDetail">sales@pabindia.com</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Footer -->
+    <footer id="mainFooter">
+        <div id="footerContainer">
+            <div id="footerAbout">
+                <h3 id="footerLogoText">PAB Instrument</h3>
+                <p id="footerTagline">Leading manufacturer of industrial gas and safety detection instruments.</p>
+            </div>
+            <div id="footerLinks">
+                <h4 id="footerLinksTitle">Quick Links</h4>
+                <p id="fLink1"><a href="{% url 'Home Page working' %}"> Home</a></p>
+                <p id="fLink2"><a href="{% url 'product main page' %}">Products</a></p>
+                <p id="fLink3"><a href="{% url 'about page working' %}">About Us</a></p>
+                <p id="fLink4"><a href="{% url 'Contact us page working' %}">Contact Us</a></p>
+            </div>
+            <div id="footerContact">
+                <h4 id="footerContactTitle">Contact Information</h4>
+                <p id="footerAddress">Globe Estate, Vikas Naka 203, Dombivli (E)</p>
+                <p id="footerEmail">Email: prathameshghure26@gmail.com</p>
+            </div>
+        </div>
+        <div id="copyrightBar">
+            <p id="copyrightText">&copy; 2026 PAB Instrument. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

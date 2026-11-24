@@ -1,0 +1,377 @@
+/* RESET & BASE STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    overflow-x: hidden;
+}
+
+/* HEADER & NAVIGATION */
+#contactHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    background: #0e1b38;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+#ctLogoContainer {
+    padding: 3px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #0284c7, #06b6d4, #2563eb, #0284c7);
+    background-size: 300% 300%;
+    animation: runningBorder 4s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes runningBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#ctCompanyLogo {
+    width: 225px;
+    height: 60px;
+    border-radius: 9px;
+    background-color: #ffffff;
+    object-fit: contain;
+    padding: 4px;
+    display: block;
+}
+
+#ctMainNavbar {
+    display: flex;
+}
+
+#ctNavList {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+#ctNavHome a, #ctNavProducts a, #ctNavAbout a, #ctNavContact a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+#ctNavHome a:hover, #ctNavProducts a:hover, #ctNavAbout a:hover, #ctActivePage {
+    color: #0284c7 !important;
+}
+
+/* BANNER */
+#contactBanner {
+    text-align: center;
+    padding: 50px 6% 20px 6%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#ctBannerTitle {
+    font-size: 2.2rem;
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+#ctBannerSubtitle {
+    font-size: 1rem;
+    color: #64748b;
+}
+
+#ctBannerLine {
+    width: 80px;
+    height: 4px;
+    background: #0284c7;
+    margin: 20px auto 0 auto;
+    border-radius: 4px;
+}
+
+/* MAIN CONTACT GRID */
+#contactSection {
+    padding: 60px 6%;
+}
+
+#contactGrid {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* INQUIRY GENERATOR BOX */
+#quickInquiryBox {
+    flex: 1.2;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+#inquiryTitle {
+    font-size: 1.4rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+#inquirySub {
+    font-size: 0.88rem;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+#productSelect, #qtyInput {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+#productSelect:focus, #qtyInput:focus {
+    border-color: #0284c7;
+}
+
+#actionBtnWrapper {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+#sendWhatsappBtn {
+    flex: 1;
+    padding: 12px;
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#sendWhatsappBtn:hover {
+    background: #1eb956;
+}
+
+#sendMailBtn {
+    flex: 1;
+    padding: 12px;
+    background: #0284c7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#sendMailBtn:hover {
+    background: #0369a1;
+}
+
+/* CONTACT CARDS */
+#contactInfoCards {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    color: #0f172a;
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    border-color: #0284c7;
+    transform: translateX(6px);
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+}
+
+.info-text {
+    flex: 1;
+}
+
+.info-text h4 {
+    font-size: 1rem;
+    color: #0284c7;
+    margin-bottom: 4px;
+}
+
+.info-text p {
+    font-size: 0.88rem;
+    color: #64748b;
+}
+
+.copy-btn {
+    padding: 6px 14px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+/* MAP */
+#fullMapWrapper {
+    width: 100%;
+    height: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+}
+
+#ctMapFrame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* FOOTER */
+#ctMainFooter {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 25px 0;
+    text-align: center;
+}
+
+#ctCopyrightText {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+
+
+/* the below code is for make it responsieve */
+/* ==========================================
+   CONTACT PAGE RESPONSIVE MEDIA QUERIES
+   ========================================== */
+
+#ctMobileMenuBtn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+/* TABLET & MOBILE VIEW (Max Width: 900px) */
+@media (max-width: 900px) {
+    #contactGrid {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #actionBtnWrapper {
+        flex-direction: column;
+    }
+
+    #fullMapWrapper {
+        height: 300px;
+    }
+}
+
+/* MOBILE VIEW (Max Width: 768px) */
+@media (max-width: 768px) {
+    #contactHeader {
+        padding: 12px 5%;
+        position: relative;
+    }
+
+    #ctMobileMenuBtn {
+        display: block;
+    }
+
+    #ctMainNavbar {
+        display: none;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #0e1b38;
+        padding: 20px 0;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+    }
+
+    #ctMainNavbar.ct-nav-open {
+        display: block;
+    }
+
+    #ctNavList {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    #ctBannerTitle {
+        font-size: 1.6rem;
+    }
+
+    #ctCompanyLogo {
+        width: 150px;
+        height: 45px;
+        border-radius: 9px;
+        background-color: #ffffff;
+        object-fit: contain;
+        padding: 4px;
+        display: block;
+    }
+}
