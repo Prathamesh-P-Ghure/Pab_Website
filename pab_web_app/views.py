@@ -27,4 +27,12 @@ def get_contact_pg(request):
     get_temp = loader.get_template("contact.html")
     return HttpResponse(get_temp.render())
 
-    
+def sitemap_xml(request):
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://prathameshghure26.pythonanywhere.com/</loc></url>
+  <url><loc>https://prathameshghure26.pythonanywhere.com/products/</loc></url>
+  <url><loc>https://prathameshghure26.pythonanywhere.com/about/</loc></url>
+  <url><loc>https://prathameshghure26.pythonanywhere.com/contact_us/</loc></url>
+</urlset>"""
+    return HttpResponse(xml, content_type="application/xml")
